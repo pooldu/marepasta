@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maré Pasta</title>
+  <meta name="description" content="Maré Pasta es una cocina de mercado nocturno. Atrapa la luz, arma una bandeja y realiza un pedido para recoger.">
+  <meta name="theme-color" content="#110814">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23110814'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23ffd23f' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ff3d8a'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#home">Ir a la cocina</a>
+  <div class="cursor-glow" id="cursor-glow" hidden></div>
+
+  <header class="nav">
+    <a class="brand" href="#home" data-tab-link="home">
+      <span class="logo-mark" aria-hidden="true"><span>MP</span></span>
+      <span class="brand-name">Maré Pasta</span>
+    </a>
+    <nav class="tabs" aria-label="Secciones">
+      <button type="button" data-tab="home" aria-selected="true">Inicio</button>
+      <button type="button" data-tab="menu" aria-selected="false">Menú</button>
+      <button type="button" data-tab="orders" aria-selected="false">Pedidos <span id="count" class="count" hidden>0</span></button>
+      <button type="button" data-tab="contact" aria-selected="false">Contacto</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="view">
+      <div class="stage" id="stage">
+        <canvas id="field" aria-hidden="true"></canvas>
+        <div class="hero-copy">
+          <p class="kicker">El sabor del mar, hecho pasta</p>
+          <h1 class="display">
+            <span class="display-line">Maré</span>
+            <span class="display-line display-line--hot">Pasta</span>
+          </h1>
+          <p class="kicker">Pasta Artesanal · Mariscos · Cumbayá</p>
+          <p class="lede">Una cocina llena de color donde los platos flotan por la sala. Atrapa uno, arma una bandeja y recógela mientras la luz siga cálida.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-lime" data-tab="menu">Explorar el menú</button>
+            <button type="button" class="btn btn-ghost" data-tab="orders">Abrir tu bandeja</button>
+          </div>
+        </div>
+        <div class="wave" id="wave" aria-label="Platos en movimiento. Activa uno para añadirlo."></div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Cítricos</span><span>Aceite de chile</span><span>Azafrán</span><span>Mercado nocturno</span><span>Mango</span><span>Hinojo</span><span>Helado de frutas rojas</span><span>Cúrcuma</span><span>Sala Prisma</span><span>Mostrador de recogida</span>
+          <span>Cítricos</span><span>Aceite de chile</span><span>Azafrán</span><span>Mercado nocturno</span><span>Mango</span><span>Hinojo</span><span>Helado de frutas rojas</span><span>Cúrcuma</span><span>Sala Prisma</span><span>Mostrador de recogida</span>
+        </div>
+      </div>
+
+      <div class="wrap home-block">
+        <div class="section-head">
+          <h2>Los platos más luminosos de esta noche</h2>
+          <p>Tres platos que ahora destacan más. Añádelos aquí o descubre el menú completo.</p>
+        </div>
+        <div class="feature-grid" id="features"></div>
+      </div>
+    </section>
+
+    <section id="menu" class="view" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>El menú</h2>
+          <p>Salsas, platos, dulces y bebidas de la sala nocturna. Todo está preparado para recoger.</p>
+        </div>
+        <div class="filters" role="toolbar" aria-label="Filtrar el menú">
+          <button type="button" class="chip is-on" data-filter="Todos">Todos</button>
+          <button type="button" class="chip" data-filter="Salsas">Salsas</button>
+          <button type="button" class="chip" data-filter="Platos">Platos</button>
+          <button type="button" class="chip" data-filter="Dulces">Dulces</button>
+          <button type="button" class="chip" data-filter="Bebidas">Bebidas</button>
+        </div>
+        <div class="menu-grid" id="menu-grid"></div>
+      </div>
+    </section>
+
+    <section id="orders" class="view" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Pedidos</h2>
+          <p>Tu bandeja permanece en este dispositivo. La compra es una recogida de demostración: no se realiza ningún cobro.</p>
+        </div>
+        <div class="orders-layout">
+          <div>
+            <div id="cart-lines"></div>
+          </div>
+          <aside class="summary">
+            <h3>Vale de recogida</h3>
+            <form id="checkout">
+              <label for="order-name">Nombre</label>
+              <input id="order-name" name="name" autocomplete="name" required maxlength="60" placeholder="¿A quién debemos llamar?">
+              <label for="order-pickup">Franja de recogida</label>
+              <select id="order-pickup" name="pickup" required>
+                <option value="15 minutos">15 minutos</option>
+                <option value="30 minutos">30 minutos</option>
+                <option value="45 minutos">45 minutos</option>
+                <option value="60 minutos">60 minutos</option>
+              </select>
+              <label for="order-note">Nota</label>
+              <textarea id="order-note" name="note" rows="3" maxlength="180" placeholder="Lima extra, poco picante, sin cebolla…"></textarea>
+              <div class="total-row"><span>Total de la bandeja</span><strong id="cart-total">$0.00</strong></div>
+              <button type="submit" class="btn btn-lime btn-block" id="place-order">Realizar pedido de recogida</button>
+              <p class="fine" id="checkout-error" role="alert"></p>
+            </form>
+          </aside>
+        </div>
+        <div class="history-block">
+          <h3>Recogidas anteriores</h3>
+          <div id="history"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="view" hidden>
+      <div class="wrap contact-layout">
+        <div class="contact-card">
+          <img src="images/market-glow.jpg" alt="Piña, papaya, cítricos, uvas y kiwi dispuestos en un colorido puesto de mercado">
+          <div class="contact-copy">
+            <p class="kicker">Encuentra la sala</p>
+            <h2>Av. La Prensa, Calle Nicolás López</h2>
+            <p>Sala del Mercado Nocturno, puesto 04. Sigue el toldo dorado junto a las cajas de cítricos. Los pedidos se llaman por nombre en el panel luminoso.</p>
+            <ul class="facts">
+              <li><span>Horario</span> Todos los días, 11:00 – 23:00</li>
+              <li><span>Teléfono</span> (+593) 99-860-6492</li>
+              <li><span>Correo</span> mare_pasta@gmail.com</li>
+            </ul>
+          </div>
+        </div>
+        <form class="summary" id="contact-form">
+          <h3>Escribe a la cocina</h3>
+          <label for="contact-name">Nombre</label>
+          <input id="contact-name" name="name" required maxlength="60" autocomplete="name">
+          <label for="contact-email">Correo electrónico</label>
+          <input id="contact-email" name="email" type="email" required maxlength="80" autocomplete="email">
+          <label for="contact-message">Mensaje</label>
+          <textarea id="contact-message" name="message" rows="5" required maxlength="500" placeholder="Una pregunta, una cena privada o tu nivel de picante favorito."></textarea>
+          <button type="submit" class="btn btn-lime btn-block">Enviar mensaje</button>
+          <p class="fine" id="contact-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Maré Pasta · Sala del Mercado Nocturno · Fotografía mediante Unsplash, guardada localmente en alta resolución.</p>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
